@@ -2,77 +2,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shree Raghavendra Tea Stall</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #fff8ed;
-      margin: 0;
-      padding: 20px;
-      color: #382313;
-    }
-    header {
-      text-align: center;
-      background: #713d1c;
-      color: white;
-      padding: 22px;
-      border-radius: 12px;
-    }
-    .item {
-      background: white;
-      margin: 10px 0;
-      padding: 15px;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shree Raghavendra Tea Stall</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8ed;color:#382313}
+header{background:linear-gradient(135deg,#54250e,#a95720);color:white;text-align:center;padding:35px 12px}
+header h1{font-size:30px;margin:8px}
+.hero{text-align:center;padding:35px 15px;background:#f5dfbd}
+.hero h2{color:#713d1c}
+.btn{display:inline-block;background:#168b45;color:white;text-decoration:none;padding:13px 22px;border-radius:25px;font-weight:bold}
+section{padding:20px 12px}
+.title{text-align:center;color:#713d1c}
+.category{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:700px;margin:20px auto}
+.category-card{background:white;text-align:center;padding:18px 5px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.emoji{font-size:35px}
+.menu-list{max-width:700px;margin:auto}
+.item{background:white;margin:12px 0;padding:15px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px #0001}
+.item-name{font-weight:bold}
+.price{color:#a04a16;font-weight:bold;margin-top:7px}
+.order{background:#168b45;color:white;text-decoration:none;padding:10px;border-radius:20px;font-size:13px;white-space:nowrap}
+.contact{background:#713d1c;color:white;text-align:center;padding:30px 12px}
+footer{text-align:center;background:#3b2114;color:white;padding:15px}
+@media(max-width:360px){.category-card{padding:12px 2px}.item{padding:10px 7px}.order{padding:8px}}
+</style>
 </head>
 <body>
-  <header>
-    <h2>Shree Raghavendra</h2>
-    <h3>Tea Stall and Juice Corner</h3>
-    <p>தேநீர் • ஜூஸ் • சிற்றுண்டி</p>
-  </header>
 
-  <h2>Hot Drinks / சூடான பானங்கள்</h2>
-  <div id="menu"></div>
+<header>
+<h1>☕ Shree Raghavendra</h1>
+<h3>Tea Stall & Juice Corner</h3>
+<p>தேநீர் • ஜூஸ் • சிற்றுண்டி</p>
+</header>
 
-  <h2>Snacks / சிற்றுண்டி</h2>
-  <div id="snacks"></div>
+<div class="hero">
+<h2>Welcome to Our Shop!</h2>
+<p>Fresh Tea, Tasty Snacks & Fresh Juice</p>
+<p>சுவையான உணவு, தரமான சேவை!</p>
+<a class="btn" href="#menu">Explore Menu</a>
+</div>
 
-  <h2>Fresh Juice / பழச்சாறு</h2>
-  <div id="juice"></div>
+<section>
+<h2 class="title">Our Specialities</h2>
+<div class="category">
+<div class="category-card"><div class="emoji">☕</div><b>Hot Drinks</b></div>
+<div class="category-card"><div class="emoji">🥟</div><b>Snacks</b></div>
+<div class="category-card"><div class="emoji">🥤</div><b>Fresh Juice</b></div>
+</div>
+</section>
 
-  <script>
-    const groups = {
-      menu: [
-        ["Tea",15],["Coffee",20],["Milk",20],
-        ["Lemon Tea",15],["Black Tea",15],
-        ["Black Coffee",15],["Sukku Mali Tea",15],
-        ["Sukku Mali Paal",20],["Horlicks",20],
-        ["Boost",20],["Badam Milk",20],
-        ["Tea/Coffee Parcel",30]
-      ],
-      snacks: [
-        ["Salem Thatuvadai Set",40],["Onion Set",50],
-        ["Ginger Set",50],["Tomato Set",50],
-        ["Kaara Masala Pori",30]
-      ],
-      juice: [
-        ["Apple",60],["Pomegranate",60],
-        ["Kamala Orange",50],["Lemon Juice",25]
-      ]
-    };
+<section id="menu">
+<h2 class="title">☕ Hot Drinks / சூடான பானங்கள்</h2>
+<div id="drinks" class="menu-list"></div>
 
-    for (const group in groups) {
-      document.getElementById(group).innerHTML =
-        groups[group].map(item =>
-          `<div class="item"><b>${item[0]}</b><b>₹${item[1]}</b></div>`
-        ).join("");
-    }
-  </script>
+<h2 class="title">🥟 Snacks / சிற்றுண்டி</h2>
+<div id="snacks" class="menu-list"></div>
+
+<h2 class="title">🥤 Fresh Juice / பழச்சாறு</h2>
+<div id="juice" class="menu-list"></div>
+</section>
+
+<div class="contact">
+<h2>📲 WhatsApp Order</h2>
+<p>உங்கள் ஆர்டரை WhatsApp மூலம் அனுப்புங்கள்!</p>
+<a class="btn" href="https://wa.me/919787479559?text=Hello%20Shree%20Raghavendra%20Shop" target="_blank">Order on WhatsApp</a>
+<p>Contact: +91 9787479559</p>
+</div>
+
+<footer>
+<p>© 2026 Shree Raghavendra Tea Stall</p>
+<p>Thank You! Visit Again ❤️</p>
+</footer>
+
+<script>
+const phone="919787479559";
+
+const products={
+drinks:[
+["Tea",15],["Coffee",20],["Milk",20],
+["Lemon Tea",15],["Black Tea",15],
+["Black Coffee",15],["Sukku Mali Tea",15],
+["Sukku Mali Paal",20],["Horlicks",20],
+["Boost",20],["Badam Milk",20],
+["Tea/Coffee Parcel",30]
+],
+snacks:[
+["Salem Thatuvadai Set",40],
+["Onion Set",50],["Ginger Set",50],
+["Tomato Set",50],["Kaara Masala Pori",30]
+],
+juice:[
+["Apple",60],["Pomegranate",60],
+["Kamala Orange",50],["Lemon Juice",25]
+]
+};
+
+for(const group in products){
+document.getElementById(group).innerHTML=
+products[group].map(item=>{
+const msg=encodeURIComponent(
+"Hello Shree Raghavendra Shop! I want to order "+item[0]+" - Rs."+item[1]
+);
+return `
+<div class="item">
+<div>
+<div class="item-name">${item[0]}</div>
+<div class="price">₹${item[1]}</div>
+</div>
+<a class="order" href="https://wa.me/${phone}?text=${msg}" target="_blank">Order Now</a>
+</div>`;
+}).join("");
+}
+</script>
+
 </body>
 </html>
