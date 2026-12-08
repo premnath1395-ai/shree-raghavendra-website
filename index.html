@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shree Raghavendra Tea Stall</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff8ed;
+      margin: 0;
+      padding: 20px;
+      color: #382313;
+    }
+    header {
+      text-align: center;
+      background: #713d1c;
+      color: white;
+      padding: 22px;
+      border-radius: 12px;
+    }
+    .item {
+      background: white;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Shree Raghavendra</h2>
+    <h3>Tea Stall and Juice Corner</h3>
+    <p>தேநீர் • ஜூஸ் • சிற்றுண்டி</p>
+  </header>
+
+  <h2>Hot Drinks / சூடான பானங்கள்</h2>
+  <div id="menu"></div>
+
+  <h2>Snacks / சிற்றுண்டி</h2>
+  <div id="snacks"></div>
+
+  <h2>Fresh Juice / பழச்சாறு</h2>
+  <div id="juice"></div>
+
+  <script>
+    const groups = {
+      menu: [
+        ["Tea",15],["Coffee",20],["Milk",20],
+        ["Lemon Tea",15],["Black Tea",15],
+        ["Black Coffee",15],["Sukku Mali Tea",15],
+        ["Sukku Mali Paal",20],["Horlicks",20],
+        ["Boost",20],["Badam Milk",20],
+        ["Tea/Coffee Parcel",30]
+      ],
+      snacks: [
+        ["Salem Thatuvadai Set",40],["Onion Set",50],
+        ["Ginger Set",50],["Tomato Set",50],
+        ["Kaara Masala Pori",30]
+      ],
+      juice: [
+        ["Apple",60],["Pomegranate",60],
+        ["Kamala Orange",50],["Lemon Juice",25]
+      ]
+    };
+
+    for (const group in groups) {
+      document.getElementById(group).innerHTML =
+        groups[group].map(item =>
+          `<div class="item"><b>${item[0]}</b><b>₹${item[1]}</b></div>`
+        ).join("");
+    }
+  </script>
+</body>
+</html>
