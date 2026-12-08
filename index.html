@@ -1,150 +1,580 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shree Raghavendra Tea Stall</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff8ed;color:#392417}
-header{text-align:center;background:#542d19;color:white;padding:28px 12px}
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-h2{text-align:center;color:#713b20}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;padding:12px;max-width:850px;margin:auto}
-.item{background:white;border:1px solid #ead8c3;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 6px #0001}
-.item h3{margin:5px 0}
-.price{font-weight:bold;color:#8a4b24;margin:8px}
-.qty{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px}
-.qty button,.add,.checkout{border:0;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:bold}
-.qty button{background:#ead6bd;color:#492b18}
-.add{background:#713b20;color:white;width:100%}
-#cart{background:white;margin:20px auto;padding:16px;border-radius:12px;max-width:850px;border:2px solid #d8b995}
-.cartrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
-.checkout{background:#168b48;color:white;width:100%;font-size:16px;margin-top:12px}
-.total{font-size:20px;font-weight:bold;text-align:right;margin-top:14px}
-footer{text-align:center;background:#542d19;color:white;padding:18px;margin-top:25px}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#fff8ed;
+  color:#392417;
+}
+header{
+  background:#542d19;
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+}
+header h1{margin:0 0 8px;font-size:26px}
+header p{margin:0;color:#ffe0b8}
+nav{
+  background:#754326;
+  padding:12px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 10px;
+  font-weight:bold;
+}
+.container{max-width:950px;margin:auto;padding:18px}
+h2{color:#542d19}
+.section{
+  background:white;
+  padding:16px;
+  border-radius:12px;
+  margin:18px 0;
+  box-shadow:0 2px 8px #00000012;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.item{
+  border:1px solid #ead8c4;
+  border-radius:10px;
+  padding:14px;
+  background:#fffdf9;
+}
+.item h3{margin:0 0 8px}
+.price{font-weight:bold;color:#a14d18}
+button{
+  background:#754326;
+  color:white;
+  border:0;
+  padding:10px 14px;
+  border-radius:7px;
+  cursor:pointer;
+  margin:4px 2px;
+}
+button:hover{background:#542d19}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select{
+  width:100%;
+  padding:11px;
+  margin:7px 0 12px;
+  border:1px solid #cdbba8;
+  border-radius:7px;
+  font-size:15px;
+}
+label{font-weight:bold}
+.small{font-size:13px;color:#765e4b}
+.admin-actions{margin-top:10px}
+.cart-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid #eee;
+}
+footer{
+  background:#542d19;
+  color:white;
+  text-align:center;
+  padding:18px;
+  margin-top:25px;
+}
+.hidden{display:none}
+#message{font-weight:bold;margin:10px 0}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>☕ Shree Raghavendra</h1>
-<p>Tea Stall and Juice Corner</p>
-<p>தேநீர் • ஜூஸ் • சிற்றுண்டி</p>
+  <h1>☕ Shree Raghavendra Tea Stall</h1>
+  <p>Tea • Snacks • Fresh Juices</p>
 </header>
 
-<h2>☕ Hot Drinks</h2>
-<div class="menu" id="drinks"></div>
+<nav>
+  <a href="#menu">Menu</a>
+  <a href="#cart">Cart</a>
+  <a href="#admin">Admin</a>
+</nav>
 
-<h2>🥪 Snacks</h2>
-<div class="menu" id="snacks"></div>
+<div class="container">
 
-<h2>🥤 Fresh Juice</h2>
-<div class="menu" id="juices"></div>
+  <section class="section" id="menu">
+    <h2>Our Menu</h2>
+    <p class="small">Choose your favourite items and add them to your cart.</p>
 
-<section id="cart">
-<h2>🛒 My Cart</h2>
-<div id="cartItems">Your cart is empty.</div>
-<div class="total">Total: ₹<span id="total">0</span></div>
-<button class="checkout" onclick="checkout()">Order on WhatsApp</button>
-</section>
+    <h3>☕ Drinks</h3>
+    <div class="menu-grid" id="drinks"></div>
+
+    <h3>🍟 Snacks</h3>
+    <div class="menu-grid" id="snacks"></div>
+
+    <h3>🥤 Fresh Juices</h3>
+    <div class="menu-grid" id="juices"></div>
+
+    <p id="menuMessage" class="small">Loading menu...</p>
+  </section>
+
+  <section class="section" id="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3 id="total">Total: ₹0</h3>
+
+    <label for="customerName">Your Name</label>
+    <input id="customerName" type="text" placeholder="Enter your name">
+
+    <button onclick="checkout()">Order on WhatsApp</button>
+    <button onclick="clearCart()">Clear Cart</button>
+  </section>
+
+  <section class="section" id="admin">
+    <h2>🔐 Admin Panel</h2>
+
+    <div id="loginArea">
+      <p>Admin login to manage menu items.</p>
+      <label for="adminPassword">Admin Password</label>
+      <input id="adminPassword" type="password" placeholder="Enter admin password">
+      <button onclick="adminLogin()">Login</button>
+    </div>
+
+    <div id="adminArea" class="hidden">
+      <h3>Add New Menu Item</h3>
+
+      <label for="itemName">Item Name</label>
+      <input id="itemName" type="text" placeholder="Example: Tea">
+
+      <label for="itemPrice">Price (₹)</label>
+      <input id="itemPrice" type="number" min="1" placeholder="Example: 15">
+
+      <label for="itemCategory">Category</label>
+      <select id="itemCategory">
+        <option value="drinks">Drinks</option>
+        <option value="snacks">Snacks</option>
+        <option value="juices">Juices</option>
+      </select>
+
+      <button onclick="addItem()">Add Item</button>
+      <button onclick="adminLogout()">Logout</button>
+
+      <h3>Manage Menu</h3>
+      <div id="adminMenu"></div>
+    </div>
+
+    <p id="message"></p>
+  </section>
+
+</div>
 
 <footer>
-<p>Thank you for visiting!</p>
-<p>Shree Raghavendra Tea Stall & Juice Corner</p>
+  <p>Thank you for visiting Shree Raghavendra Tea Stall!</p>
 </footer>
 
 <script>
-const products = [
-["Tea",15,"drinks"],["Coffee",20,"drinks"],
-["Milk",20,"drinks"],["Lemon Tea",15,"drinks"],
-["Black Tea",15,"drinks"],["Black Coffee",15,"drinks"],
-["Sukku Mali Tea",15,"drinks"],["Sukku Mali Paal",20,"drinks"],
-["Horlicks",20,"drinks"],["Boost",20,"drinks"],
-["Badam Milk",20,"drinks"],["Tea/Coffee Parcel",30,"drinks"],
+const API = "https://shree-raghavendra-backend.premnath1395.workers.dev";
+const WHATSAPP_NUMBER = "919787479559";
 
-["Salem Thatuvadai Set",40,"snacks"],
-["Onion Set",50,"snacks"],["Ginger Set",50,"snacks"],
-["Tomato Set",50,"snacks"],["Kaara Masala Pori",30,"snacks"],
+let menu = [];
+let cart = [];
+let adminToken = localStorage.getItem("raghavendra_admin_token") || "";
 
-["Apple Juice",60,"juices"],["Pomegranate Juice",60,"juices"],
-["Kamala Orange Juice",50,"juices"],["Lemon Juice",25,"juices"]
-];
-
-let quantities = {};
-let cart = {};
-
-products.forEach((p,i)=>{
- quantities[i]=1;
- const card=document.createElement("div");
- card.className="item";
- card.innerHTML=`
- <h3>${p[0]}</h3>
- <div class="price">₹${p[1]}</div>
- <div class="qty">
- <button onclick="changeQty(${i},-1)">−</button>
- <strong id="qty${i}">1</strong>
- <button onclick="changeQty(${i},1)">+</button>
- </div>
- <button class="add" onclick="addToCart(${i})">Add to Cart</button>`;
- document.getElementById(p[2]).appendChild(card);
-});
-
-function changeQty(i,n){
- quantities[i]=Math.max(1,quantities[i]+n);
- document.getElementById("qty"+i).textContent=quantities[i];
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
 }
 
-function addToCart(i){
- cart[i]=(cart[i]||0)+quantities[i];
- renderCart();
+async function apiRequest(path, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+
+  if (adminToken) {
+    headers.Authorization = "Bearer " + adminToken;
+  }
+
+  const response = await fetch(API + path, {
+    ...options,
+    headers
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "Something went wrong");
+  }
+
+  return data;
 }
 
-function renderCart(){
- const box=document.getElementById("cartItems");
- box.innerHTML="";
- let total=0;
- Object.keys(cart).forEach(key=>{
-  const i=Number(key), p=products[i], qty=cart[i];
-  const amount=p[1]*qty;
-  total+=amount;
-  const row=document.createElement("div");
-  row.className="cartrow";
-  row.innerHTML=`
-   <span>${p[0]} × ${qty}</span>
-   <span>₹${amount}
-   <button onclick="removeItem(${i})">✕</button></span>`;
-  box.appendChild(row);
- });
- if(Object.keys(cart).length===0) box.textContent="Your cart is empty.";
- document.getElementById("total").textContent=total;
+async function loadMenu() {
+  const message = document.getElementById("menuMessage");
+
+  try {
+    const data = await apiRequest("/api/menu");
+    menu = Array.isArray(data) ? data : (data.menu || []);
+
+    renderMenu();
+    renderAdminMenu();
+
+    message.textContent = menu.length
+      ? ""
+      : "No menu items available yet.";
+  } catch (error) {
+    message.textContent = "Menu load failed. Please try again later.";
+    console.error(error);
+  }
 }
 
-function removeItem(i){
- delete cart[i];
- renderCart();
+function renderMenu() {
+  const categories = ["drinks", "snacks", "juices"];
+
+  categories.forEach(category => {
+    const area = document.getElementById(category);
+    area.innerHTML = "";
+
+    const items = menu.filter(item =>
+      item.category === category && Number(item.available) === 1
+    );
+
+    if (!items.length) {
+      area.innerHTML = '<p class="small">No items available.</p>';
+      return;
+    }
+
+    items.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "item";
+
+      const name = escapeHTML(item.name);
+      const price = Number(item.price) || 0;
+
+      card.innerHTML = `
+        <h3>${name}</h3>
+        <p class="price">₹${price}</p>
+        <button type="button">Add to Cart</button>
+      `;
+
+      card.querySelector("button").addEventListener("click", () => {
+        addToCart(item.id);
+      });
+
+      area.appendChild(card);
+    });
+  });
 }
 
-function checkout(){
- const keys=Object.keys(cart);
- if(keys.length===0){
-  alert("Please add items to your cart first!");
-  return;
- }
- let message="Hello! I would like to order:%0A";
- let total=0;
- keys.forEach(key=>{
-  const i=Number(key),p=products[i],qty=cart[i];
-  const amount=p[1]*qty;
-  total+=amount;
-  message+=encodeURIComponent(p[0]+" x "+qty+" = ₹"+amount)+"%0A";
- });
- message+="%0ATotal: ₹"+total;
- const url="https://wa.me/919787479559?text="+message;
- window.open(url,"_blank");
+function addToCart(id) {
+  const item = menu.find(x => String(x.id) === String(id));
+  if (!item) return;
+
+  const existing = cart.find(x => String(x.id) === String(id));
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: item.id,
+      name: item.name,
+      price: Number(item.price),
+      quantity: 1
+    });
+  }
+
+  renderCart();
 }
+
+function renderCart() {
+  const area = document.getElementById("cartItems");
+  area.innerHTML = "";
+
+  if (!cart.length) {
+    area.textContent = "Your cart is empty.";
+  }
+
+  let total = 0;
+
+  cart.forEach(item => {
+    const subtotal = item.price * item.quantity;
+    total += subtotal;
+
+    const row = document.createElement("div");
+    row.className = "cart-row";
+
+    const details = document.createElement("span");
+    details.textContent =
+      `${item.name} × ${item.quantity} = ₹${subtotal}`;
+
+    const remove = document.createElement("button");
+    remove.textContent = "−";
+    remove.addEventListener("click", () => changeQuantity(item.id, -1));
+
+    const add = document.createElement("button");
+    add.textContent = "+";
+    add.addEventListener("click", () => changeQuantity(item.id, 1));
+
+    row.append(details, remove, add);
+    area.appendChild(row);
+  });
+
+  document.getElementById("total").textContent = "Total: ₹" + total;
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(x => String(x.id) === String(id));
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(x => String(x.id) !== String(id));
+  }
+
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  renderCart();
+}
+
+function checkout() {
+  if (!cart.length) {
+    alert("Please add items to your cart.");
+    return;
+  }
+
+  const customerName =
+    document.getElementById("customerName").value.trim();
+
+  if (!customerName) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  let total = 0;
+  let message = "Hello! I would like to place an order.%0A";
+  message += "Name: " + encodeURIComponent(customerName) + "%0A%0A";
+
+  cart.forEach(item => {
+    const subtotal = item.price * item.quantity;
+    total += subtotal;
+
+    message += encodeURIComponent(
+      `${item.name} x ${item.quantity} = ₹${subtotal}`
+    ) + "%0A";
+  });
+
+  message += "%0ATotal: " + encodeURIComponent("₹" + total);
+
+  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+  window.open(url, "_blank");
+}
+
+async function adminLogin() {
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("message");
+
+  if (!password) {
+    message.textContent = "Please enter admin password.";
+    return;
+  }
+
+  try {
+    const data = await apiRequest("/api/login", {
+      method: "POST",
+      body: JSON.stringify({ password })
+    });
+
+    if (!data.token) {
+      throw new Error("Login response did not contain a token.");
+    }
+
+    adminToken = data.token;
+    localStorage.setItem("raghavendra_admin_token", adminToken);
+
+    showAdmin();
+    message.textContent = "Login successful!";
+  } catch (error) {
+    message.textContent = "Login failed: " + error.message;
+  }
+}
+
+function showAdmin() {
+  document.getElementById("loginArea").classList.add("hidden");
+  document.getElementById("adminArea").classList.remove("hidden");
+  renderAdminMenu();
+}
+
+function adminLogout() {
+  adminToken = "";
+  localStorage.removeItem("raghavendra_admin_token");
+
+  document.getElementById("loginArea").classList.remove("hidden");
+  document.getElementById("adminArea").classList.add("hidden");
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("message").textContent = "Logged out.";
+}
+
+async function addItem() {
+  const name = document.getElementById("itemName").value.trim();
+  const price = Number(document.getElementById("itemPrice").value);
+  const category = document.getElementById("itemCategory").value;
+  const message = document.getElementById("message");
+
+  if (!name || !Number.isFinite(price) || price <= 0) {
+    message.textContent = "Enter a valid item name and price.";
+    return;
+  }
+
+  try {
+    await apiRequest("/api/menu", {
+      method: "POST",
+      body: JSON.stringify({
+        name,
+        price,
+        category,
+        available: 1
+      })
+    });
+
+    document.getElementById("itemName").value = "";
+    document.getElementById("itemPrice").value = "";
+
+    message.textContent = "Item added successfully!";
+    await loadMenu();
+  } catch (error) {
+    message.textContent = "Add failed: " + error.message;
+  }
+}
+
+function renderAdminMenu() {
+  const area = document.getElementById("adminMenu");
+  if (!area) return;
+
+  area.innerHTML = "";
+
+  menu.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "item";
+
+    const title = document.createElement("strong");
+    title.textContent = `${item.name} — ₹${item.price}`;
+
+    const category = document.createElement("p");
+    category.className = "small";
+    category.textContent = item.category;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => editItem(item));
+
+    const toggle = document.createElement("button");
+    toggle.textContent =
+      Number(item.available) === 1 ? "Make Unavailable" : "Make Available";
+    toggle.addEventListener("click", () => toggleItem(item));
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => deleteItem(item));
+
+    row.append(title, category, edit, toggle, remove);
+    area.appendChild(row);
+  });
+}
+
+async function editItem(item) {
+  const name = prompt("Enter item name:", item.name);
+  if (name === null) return;
+
+  const priceText = prompt("Enter item price:", item.price);
+  if (priceText === null) return;
+
+  const price = Number(priceText);
+
+  if (!name.trim() || !Number.isFinite(price) || price <= 0) {
+    alert("Please enter valid details.");
+    return;
+  }
+
+  try {
+    await apiRequest("/api/menu/" + encodeURIComponent(item.id), {
+      method: "PUT",
+      body: JSON.stringify({
+        name: name.trim(),
+        price,
+        category: item.category
+      })
+    });
+
+    document.getElementById("message").textContent = "Item updated!";
+    await loadMenu();
+  } catch (error) {
+    document.getElementById("message").textContent =
+      "Update failed: " + error.message;
+  }
+}
+
+async function toggleItem(item) {
+  const newStatus = Number(item.available) === 1 ? 0 : 1;
+
+  try {
+    await apiRequest("/api/menu/" + encodeURIComponent(item.id), {
+      method: "PATCH",
+      body: JSON.stringify({ available: newStatus })
+    });
+
+    document.getElementById("message").textContent = "Availability updated!";
+    await loadMenu();
+  } catch (error) {
+    document.getElementById("message").textContent =
+      "Update failed: " + error.message;
+  }
+}
+
+async function deleteItem(item) {
+  if (!confirm("Delete " + item.name + "?")) return;
+
+  try {
+    await apiRequest("/api/menu/" + encodeURIComponent(item.id), {
+      method: "DELETE"
+    });
+
+    document.getElementById("message").textContent = "Item deleted!";
+    await loadMenu();
+  } catch (error) {
+    document.getElementById("message").textContent =
+      "Delete failed: " + error.message;
+  }
+}
+
+if (adminToken) {
+  showAdmin();
+}
+
+renderCart();
+loadMenu();
 </script>
+
 </body>
 </html>
