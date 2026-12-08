@@ -3,118 +3,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shree Raghavendra Tea Stall</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff8ed;color:#382313}
-header{background:linear-gradient(135deg,#54250e,#a95720);color:white;text-align:center;padding:35px 12px}
-header h1{font-size:30px;margin:8px}
-.hero{text-align:center;padding:35px 15px;background:#f5dfbd}
-.hero h2{color:#713d1c}
-.btn{display:inline-block;background:#168b45;color:white;text-decoration:none;padding:13px 22px;border-radius:25px;font-weight:bold}
-section{padding:20px 12px}
-.title{text-align:center;color:#713d1c}
-.category{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:700px;margin:20px auto}
-.category-card{background:white;text-align:center;padding:18px 5px;border-radius:12px;box-shadow:0 2px 8px #0001}
-.emoji{font-size:35px}
-.menu-list{max-width:700px;margin:auto}
-.item{background:white;margin:12px 0;padding:15px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 8px #0001}
-.item-name{font-weight:bold}
-.price{color:#a04a16;font-weight:bold;margin-top:7px}
-.order{background:#168b45;color:white;text-decoration:none;padding:10px;border-radius:20px;font-size:13px;white-space:nowrap}
-.contact{background:#713d1c;color:white;text-align:center;padding:30px 12px}
-footer{text-align:center;background:#3b2114;color:white;padding:15px}
-@media(max-width:360px){.category-card{padding:12px 2px}.item{padding:10px 7px}.order{padding:8px}}
+body{margin:0;font-family:Arial,sans-serif;background:#fff8ed;color:#392417}
+header{text-align:center;background:#542d19;color:white;padding:28px 12px}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+h2{text-align:center;color:#713b20}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;padding:12px;max-width:850px;margin:auto}
+.item{background:white;border:1px solid #ead8c3;border-radius:12px;padding:14px;text-align:center;box-shadow:0 2px 6px #0001}
+.item h3{margin:5px 0}
+.price{font-weight:bold;color:#8a4b24;margin:8px}
+.qty{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px}
+.qty button,.add,.checkout{border:0;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:bold}
+.qty button{background:#ead6bd;color:#492b18}
+.add{background:#713b20;color:white;width:100%}
+#cart{background:white;margin:20px auto;padding:16px;border-radius:12px;max-width:850px;border:2px solid #d8b995}
+.cartrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.checkout{background:#168b48;color:white;width:100%;font-size:16px;margin-top:12px}
+.total{font-size:20px;font-weight:bold;text-align:right;margin-top:14px}
+footer{text-align:center;background:#542d19;color:white;padding:18px;margin-top:25px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>☕ Shree Raghavendra</h1>
-<h3>Tea Stall & Juice Corner</h3>
+<p>Tea Stall and Juice Corner</p>
 <p>தேநீர் • ஜூஸ் • சிற்றுண்டி</p>
 </header>
 
-<div class="hero">
-<h2>Welcome to Our Shop!</h2>
-<p>Fresh Tea, Tasty Snacks & Fresh Juice</p>
-<p>சுவையான உணவு, தரமான சேவை!</p>
-<a class="btn" href="#menu">Explore Menu</a>
-</div>
+<h2>☕ Hot Drinks</h2>
+<div class="menu" id="drinks"></div>
 
-<section>
-<h2 class="title">Our Specialities</h2>
-<div class="category">
-<div class="category-card"><div class="emoji">☕</div><b>Hot Drinks</b></div>
-<div class="category-card"><div class="emoji">🥟</div><b>Snacks</b></div>
-<div class="category-card"><div class="emoji">🥤</div><b>Fresh Juice</b></div>
-</div>
+<h2>🥪 Snacks</h2>
+<div class="menu" id="snacks"></div>
+
+<h2>🥤 Fresh Juice</h2>
+<div class="menu" id="juices"></div>
+
+<section id="cart">
+<h2>🛒 My Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
+<div class="total">Total: ₹<span id="total">0</span></div>
+<button class="checkout" onclick="checkout()">Order on WhatsApp</button>
 </section>
-
-<section id="menu">
-<h2 class="title">☕ Hot Drinks / சூடான பானங்கள்</h2>
-<div id="drinks" class="menu-list"></div>
-
-<h2 class="title">🥟 Snacks / சிற்றுண்டி</h2>
-<div id="snacks" class="menu-list"></div>
-
-<h2 class="title">🥤 Fresh Juice / பழச்சாறு</h2>
-<div id="juice" class="menu-list"></div>
-</section>
-
-<div class="contact">
-<h2>📲 WhatsApp Order</h2>
-<p>உங்கள் ஆர்டரை WhatsApp மூலம் அனுப்புங்கள்!</p>
-<a class="btn" href="https://wa.me/919787479559?text=Hello%20Shree%20Raghavendra%20Shop" target="_blank">Order on WhatsApp</a>
-<p>Contact: +91 9787479559</p>
-</div>
 
 <footer>
-<p>© 2026 Shree Raghavendra Tea Stall</p>
-<p>Thank You! Visit Again ❤️</p>
+<p>Thank you for visiting!</p>
+<p>Shree Raghavendra Tea Stall & Juice Corner</p>
 </footer>
 
 <script>
-const phone="919787479559";
+const products = [
+["Tea",15,"drinks"],["Coffee",20,"drinks"],
+["Milk",20,"drinks"],["Lemon Tea",15,"drinks"],
+["Black Tea",15,"drinks"],["Black Coffee",15,"drinks"],
+["Sukku Mali Tea",15,"drinks"],["Sukku Mali Paal",20,"drinks"],
+["Horlicks",20,"drinks"],["Boost",20,"drinks"],
+["Badam Milk",20,"drinks"],["Tea/Coffee Parcel",30,"drinks"],
 
-const products={
-drinks:[
-["Tea",15],["Coffee",20],["Milk",20],
-["Lemon Tea",15],["Black Tea",15],
-["Black Coffee",15],["Sukku Mali Tea",15],
-["Sukku Mali Paal",20],["Horlicks",20],
-["Boost",20],["Badam Milk",20],
-["Tea/Coffee Parcel",30]
-],
-snacks:[
-["Salem Thatuvadai Set",40],
-["Onion Set",50],["Ginger Set",50],
-["Tomato Set",50],["Kaara Masala Pori",30]
-],
-juice:[
-["Apple",60],["Pomegranate",60],
-["Kamala Orange",50],["Lemon Juice",25]
-]
-};
+["Salem Thatuvadai Set",40,"snacks"],
+["Onion Set",50,"snacks"],["Ginger Set",50,"snacks"],
+["Tomato Set",50,"snacks"],["Kaara Masala Pori",30,"snacks"],
 
-for(const group in products){
-document.getElementById(group).innerHTML=
-products[group].map(item=>{
-const msg=encodeURIComponent(
-"Hello Shree Raghavendra Shop! I want to order "+item[0]+" - Rs."+item[1]
-);
-return `
-<div class="item">
-<div>
-<div class="item-name">${item[0]}</div>
-<div class="price">₹${item[1]}</div>
-</div>
-<a class="order" href="https://wa.me/${phone}?text=${msg}" target="_blank">Order Now</a>
-</div>`;
-}).join("");
+["Apple Juice",60,"juices"],["Pomegranate Juice",60,"juices"],
+["Kamala Orange Juice",50,"juices"],["Lemon Juice",25,"juices"]
+];
+
+let quantities = {};
+let cart = {};
+
+products.forEach((p,i)=>{
+ quantities[i]=1;
+ const card=document.createElement("div");
+ card.className="item";
+ card.innerHTML=`
+ <h3>${p[0]}</h3>
+ <div class="price">₹${p[1]}</div>
+ <div class="qty">
+ <button onclick="changeQty(${i},-1)">−</button>
+ <strong id="qty${i}">1</strong>
+ <button onclick="changeQty(${i},1)">+</button>
+ </div>
+ <button class="add" onclick="addToCart(${i})">Add to Cart</button>`;
+ document.getElementById(p[2]).appendChild(card);
+});
+
+function changeQty(i,n){
+ quantities[i]=Math.max(1,quantities[i]+n);
+ document.getElementById("qty"+i).textContent=quantities[i];
+}
+
+function addToCart(i){
+ cart[i]=(cart[i]||0)+quantities[i];
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+ let total=0;
+ Object.keys(cart).forEach(key=>{
+  const i=Number(key), p=products[i], qty=cart[i];
+  const amount=p[1]*qty;
+  total+=amount;
+  const row=document.createElement("div");
+  row.className="cartrow";
+  row.innerHTML=`
+   <span>${p[0]} × ${qty}</span>
+   <span>₹${amount}
+   <button onclick="removeItem(${i})">✕</button></span>`;
+  box.appendChild(row);
+ });
+ if(Object.keys(cart).length===0) box.textContent="Your cart is empty.";
+ document.getElementById("total").textContent=total;
+}
+
+function removeItem(i){
+ delete cart[i];
+ renderCart();
+}
+
+function checkout(){
+ const keys=Object.keys(cart);
+ if(keys.length===0){
+  alert("Please add items to your cart first!");
+  return;
+ }
+ let message="Hello! I would like to order:%0A";
+ let total=0;
+ keys.forEach(key=>{
+  const i=Number(key),p=products[i],qty=cart[i];
+  const amount=p[1]*qty;
+  total+=amount;
+  message+=encodeURIComponent(p[0]+" x "+qty+" = ₹"+amount)+"%0A";
+ });
+ message+="%0ATotal: ₹"+total;
+ const url="https://wa.me/919787479559?text="+message;
+ window.open(url,"_blank");
 }
 </script>
-
 </body>
 </html>
